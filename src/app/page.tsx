@@ -5,7 +5,7 @@ import { PanelHero } from "@/components/PanelHero";
 import { Flujo } from "@/components/Flujo";
 import { Modulos } from "@/components/Modulos";
 import { Rubros } from "@/components/Rubros";
-import { contacto, linkWhatsapp } from "@/lib/contacto";
+import { contacto, linkWhatsapp, whatsapps } from "@/lib/contacto";
 
 const pasos = [
   {
@@ -180,16 +180,25 @@ export default function Home() {
                 Te respondemos con una propuesta pensada para tu caso. Sin compromiso.
               </p>
               <div className="mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                <a
-                  href={linkWhatsapp()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 rounded-full bg-turquesa px-7 py-3.5 font-semibold text-noche transition-[transform,background-color] duration-300 ease-ola hover:-translate-y-0.5 hover:bg-[#5dd5e3]"
-                >
-                  Escribinos por WhatsApp
-                  <Flecha />
-                </a>
+                {whatsapps.map((w) => (
+                  <a
+                    key={w.numero}
+                    href={linkWhatsapp(w.numero)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 rounded-full bg-turquesa px-7 py-3.5 font-semibold text-noche transition-[transform,background-color] duration-300 ease-ola hover:-translate-y-0.5 hover:bg-[#5dd5e3]"
+                  >
+                    WhatsApp {w.nombre}
+                    <Flecha />
+                  </a>
+                ))}
               </div>
+              <a
+                href={`mailto:${contacto.email}`}
+                className="mt-8 inline-block font-semibold text-white underline decoration-turquesa decoration-2 underline-offset-[6px] transition-colors hover:text-turquesa"
+              >
+                {contacto.email}
+              </a>
             </div>
           </div>
         </section>
